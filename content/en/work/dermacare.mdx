@@ -1,0 +1,59 @@
+---
+title: DermaCare AI
+summary: A mobile skincare assistant that looks at one photo, builds a routine, and explains why each product is in it.
+status: Prototype
+year: "2026"
+role: Co-developer and repository lead
+team: With Mohammadparsa Malek and Nardin Faridasl
+categories: [AI, Software, Research]
+order: 1
+repo: https://github.com/zhrespar/dermacare
+images:
+  - { src: /img/derma-timeline.jpg, alt: "DermaCare morning routine, shown as numbered steps with a reason under each product", w: 690, h: 1500 }
+  - { src: /img/derma-regions.jpg, alt: "DermaCare results screen with scores for each area of the face", w: 690, h: 1500 }
+  - { src: /img/derma-routine.jpg, alt: "DermaCare routine screen listing the three most important products", w: 690, h: 1500 }
+system:
+  - { step: Photo check, detail: Rejects unusable images }
+  - { step: Three vision models, detail: "Acne, wrinkles, under-eye" }
+  - { step: Skin profile, detail: "Type, sensitivity, allergies" }
+  - { step: Rule-based matching, detail: 100-product catalog }
+  - { step: Explained routine, detail: "Morning and evening, with sources" }
+---
+## Problem
+
+Skincare apps can suggest a product without saying why. A person with an allergy or sensitive skin needs the reason as much as the suggestion.
+
+## Context
+
+DermaCare is our computer engineering graduation project at Biruni University, developed under TÜBİTAK 2209-B with academic advisor Güray Yılmaz and industry partner ANSE. It offers cosmetic decision support. It is not a medical device and does not diagnose.
+
+## Research
+
+We compared three ways to recommend a routine over the same 30 synthetic scenarios: from the profile alone, from the image alone, and from both together.
+
+## Strategy
+
+Keep the parts that must be predictable away from the parts that guess. Models describe what is visible. Fixed, auditable rules choose products. A language model may explain a choice, using cited sources, but does not make it.
+
+## Technology
+
+Flutter carries the app to Android and iOS. FastAPI serves the analysis, PostgreSQL with pgvector holds the catalog and the searchable sources, and PyTorch runs the vision models.
+
+## Execution
+
+The working prototype was completed and presented in December 2026. The three vision models are credited in their model cards to my teammate Parsa.
+
+## Verified results
+
+| Test | Result |
+|---|---|
+| Image-only recommendations that broke a user constraint | 44% |
+| Image and profile together | 0% |
+| Acne severity, 275 held-out images | 77.1% accuracy |
+| Under-eye bags, official CelebA test set | 85.6% accuracy |
+
+The recommendation test uses synthetic users. None of these results is a clinical validation.
+
+## Learnings
+
+The image alone covered more skin needs, but was unsafe as a recommender because it could not see an allergy. The profile was the part that made the system trustworthy.

@@ -1,0 +1,2 @@
+// Runs before the first paint, so a saved theme never flashes. Sound is never restored: it always waits for a click.
+export const bootScript = `(function(d,m){try{var p=JSON.parse(localStorage.getItem("prefs")||"{}");if(p.theme)d.theme=p.theme;m=p.motion;if(sessionStorage.getItem("entered"))d.entered=""}catch(e){}d.motion=m||(matchMedia("(prefers-reduced-motion: reduce)").matches?"calm":"full")})(document.documentElement.dataset)`;

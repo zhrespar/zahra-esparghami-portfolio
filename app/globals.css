@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/* Three grounds built from one palette. Components only use the role names. */
+:root {
+  --forest: #252b25; --wine: #552d37; --taupe: #b7a99a; --blush: #e8d8d0; --ivory: #f5f0e8;
+  --bg: var(--forest); --panel: var(--wine); --ink: var(--ivory); --dim: var(--taupe); --line: rgb(183 169 154 / .34); --fill: var(--ivory); --on-fill: var(--forest);
+}
+[data-theme="burgundy"] { --bg: var(--wine); --panel: var(--forest); --on-fill: var(--wine); --dim: #cbbfb2; }
+[data-theme="ivory"] { --bg: var(--ivory); --panel: var(--blush); --ink: var(--forest); --dim: var(--wine); --line: rgb(85 45 55 / .3); --fill: var(--wine); --on-fill: var(--ivory); }
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg); --color-panel: var(--panel); --color-ink: var(--ink); --color-dim: var(--dim);
+  --color-line: var(--line); --color-fill: var(--fill); --color-on-fill: var(--on-fill);
+  --color-wine: var(--wine); --color-blush: var(--blush); --color-forest: var(--forest); --color-ivory: var(--ivory);
+  --font-display: var(--font-antonio), "Arial Narrow", sans-serif;
+  --font-mono: var(--font-plex), ui-monospace, monospace;
+  --breakpoint-lg: 60rem;
+}
+
+@layer base {
+  html { background: var(--bg); scroll-padding: 9rem 0 8rem; }
+  body { @apply font-mono text-ink antialiased; font-size: .95rem; line-height: 1.75; overflow-x: clip; }
+  h1, h2, h3 { @apply font-display font-bold uppercase; line-height: 1.12; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  ::selection { background: var(--fill); color: var(--on-fill); }
+}
+
+@utility box { background: color-mix(in srgb, var(--bg) 92%, var(--ink)); border: 1px solid var(--line); border-radius: .375rem; }
+@utility chip { display: inline-flex; align-items: center; min-height: 1.75rem; padding: .1rem .7rem; font-size: .78rem; border: 1px solid var(--line); border-radius: .3rem; }
+@utility btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.9rem; padding: .5rem 1.5rem; font-weight: 500; border: 1px solid var(--line); border-radius: .375rem; background: color-mix(in srgb, var(--bg) 92%, var(--ink)); transition: background-color .2s, color .2s; &:hover { background: var(--fill); color: var(--on-fill); } }
+@utility link { text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: .35em; &:hover { text-decoration-color: currentColor; } }
+@utility no-bar { scrollbar-width: none; }
+
+/* Content dissolves under the fixed corners instead of colliding with them. */
+.edge { position: fixed; inset-inline: 0; z-index: 10; pointer-events: none; }
+.edge-top { top: 0; height: 6.25rem; background: linear-gradient(var(--bg) 62%, transparent); }
+@media (min-width: 60rem) { .edge-top { height: 8.5rem; } }
+.edge-bottom { bottom: 0; height: 9rem; background: linear-gradient(transparent, var(--bg) 58%); }
+
+@layer components {
+.scan { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(circle at 48% 42%, var(--taupe), #6d5a55 78%); }
+.scan img { filter: grayscale(1) contrast(1.05) brightness(1.3); }
+.scan::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--wine); mix-blend-mode: color; }
+.scan::after { content: ""; position: absolute; inset: 0; z-index: 2; background: repeating-linear-gradient(rgb(37 43 37 / .26) 0 2px, transparent 2px 6px); }
+}
+
+.gate { position: fixed; inset: 0; z-index: 50; }
+html[data-entered] .gate:not(.leaving) { display: none; }
+.gate-cell { position: absolute; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 74%, transparent); backdrop-filter: blur(16px); transition: opacity .7s calc(var(--i) * 90ms), backdrop-filter .7s calc(var(--i) * 90ms); }
+.gate-ui { transition: opacity .3s; }
+.leaving { pointer-events: none; }
+.leaving .gate-cell, .leaving .gate-ui { opacity: 0; }
+.leaving .gate-cell { backdrop-filter: blur(0); }
+
+.prose-case h2 { font-size: 1.75rem; margin-top: 3.2rem; margin-bottom: .8rem; }
+.prose-case h2:first-child { margin-top: 0; }
+.prose-case p { margin-bottom: 1rem; }
+.prose-case .table-wrap { overflow-x: auto; margin-block: 1.5rem; }
+.prose-case table { width: 100%; border-collapse: collapse; }
+.prose-case th { text-align: start; font-weight: 500; color: var(--dim); }
+.prose-case th, .prose-case td { padding: .75rem 1rem .75rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="calm"]) {
+    .focus-in { animation: focus-in .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--d, 0) * 110ms); }
+    .ticker { animation: ticker 38s linear infinite; }
+    .ticker:hover { animation-play-state: paused; }
+    .rise { animation: rise .32s cubic-bezier(.2,.8,.2,1) both; }
+  }
+  @keyframes focus-in { from { opacity: 0; filter: blur(14px); } }
+  @keyframes ticker { to { transform: translateX(-50%); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+}
+html[data-motion="calm"] :is(*, ::before, ::after) { transition-duration: 0s !important; transition-delay: 0s !important; }
+@media (prefers-reduced-motion: reduce) { html:not([data-motion="full"]) :is(*, ::before, ::after) { transition-duration: 0s !important; transition-delay: 0s !important; } }

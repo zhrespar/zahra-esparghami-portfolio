@@ -1,0 +1,78 @@
+export const en = {
+  name: "Zahra Esparghami",
+  role: "Computer engineer in training",
+  intro:
+    "Final-year computer engineering student at Biruni University, Istanbul. I build AI, software and connected systems, and I like showing how they work underneath.",
+  description:
+    "Zahra Esparghami is a final-year computer engineering student at Biruni University in Istanbul, working on computer vision, machine learning, full-stack software and embedded systems.",
+  nav: [
+    { href: "/about", label: "About" },
+    { href: "/work", label: "Projects" },
+    { href: "/journey", label: "Journey" },
+    { href: "/contact", label: "Contact" },
+  ],
+  email: "zesparghami@gmail.com",
+  accounts: [
+    { label: "GitHub", handle: "zhrespar", href: "https://github.com/zhrespar", note: "Code for the projects on this site" },
+    { label: "LinkedIn", handle: "Zahra Esparghami", href: "https://www.linkedin.com/in/zahra-esparghami-8718b92a7/", note: "Experience and updates" },
+    { label: "Instagram", handle: "@zhrespar", href: "https://www.instagram.com/zhrespar/", note: "Private account" },
+  ],
+  ticker: [
+    ["Focus", "AI and computer vision"],
+    ["University", "Biruni"],
+    ["Degree", "BSc, 2027 expected"],
+    ["City", "Istanbul"],
+  ],
+  now: ["Building: DermaCare AI", "Presented: ICCSDFAI 2026, Istanbul", "Speaks: Persian, Turkish, English", "Plays: piano, basketball"],
+  method: [
+    { name: "Analyze", line: "Find out what is really being asked, and what the data can support.", example: "FocusTrack's first scores looked excellent. Checking why showed that records from one session sat in both the training and the test data." },
+    { name: "Design", line: "Decide which part does what before writing it.", example: "In the multi-agent platform, AI may only propose an action. Deterministic services carry it out, and high-risk steps wait for a person." },
+    { name: "Build", line: "Make the smallest version that runs from end to end.", example: "DermaCare goes from a photo, through a quality check and analysis, to a routine that explains each product." },
+    { name: "Grow", line: "Measure it, write down its limits, then improve it.", example: "In DermaCare's 30 synthetic scenarios, adding the user's profile took constraint violations from 44% to zero." },
+  ],
+  fields: [
+    { name: "Computer vision and medical imaging", why: "To grade retinal images, analyze skin and read movement from a phone camera.", tools: "PyTorch, OpenCV, MediaPipe, TensorFlow" },
+    { name: "Machine learning and optimization", why: "To classify, to recommend, and to search a space too large to try by hand.", tools: "scikit-learn, WEKA, genetic algorithms, fuzzy logic" },
+    { name: "Backend and data", why: "To keep records consistent and give apps a dependable service to talk to.", tools: "FastAPI, ASP.NET Core, PostgreSQL, Azure SQL" },
+    { name: "Web and mobile", why: "To put the system in someone's hands.", tools: "React, Flutter, Shopify Liquid, JavaScript" },
+    { name: "Cloud and DevOps", why: "To package a service, and to plan what happens when part of it fails.", tools: "Docker, Git, CI/CD, AWS and Azure" },
+    { name: "Embedded systems and IoT", why: "To turn sensor readings into a decision and a physical response.", tools: "ESP32, MicroPython, I2C, PWM" },
+  ],
+  experience: [
+    { place: "Synergy Maze AI", where: "Biruni Teknopark, Istanbul", when: "From 2025", what: "Software instructor and developer. Teaching Java, web, databases and algorithms, contributing to .NET Core backends, and working on R&D products and their documentation." },
+    { place: "FINRIX", where: "Boğaziçi University Teknopark, Istanbul", when: "2026", what: "Software development internship. Rebuilt web interfaces with React, collected and processed data through APIs, and designed a PostgreSQL database." },
+    { place: "Art Bank", where: "Freelance, with Mohammadparsa Malek", when: "2026", what: "A digital art archive with artist profiles, memberships and admin panels, built with React, Express and PostgreSQL." },
+    { place: "TIEC Biruni", where: "University technology club", when: "Student years", what: "Social media, graphic design and event organization. Taught a Docker workshop in 2024." },
+    { place: "Private tutoring", where: "Private lessons", when: "Earlier", what: "Taught Turkish, mathematics and English." },
+  ],
+  education: [
+    { place: "Biruni University", what: "BSc Computer Engineering", when: "2023 to 2027, expected" },
+    { place: "BİL Koleji", what: "High school", when: "2021 to 2023" },
+  ],
+  certificates: ["Information technology, BTK Akademi", "Digital design, BTK Akademi", "Sales and marketing, BTK Akademi", "Computer architecture and assembly, Udemy", "Freelancing and solo entrepreneurship, YetGen"],
+  languages: ["Persian, native", "Turkish, advanced", "English, advanced"],
+  journey: [
+    { year: "2021", kind: "Education", title: "High school", text: "Studied at BİL Koleji until 2023." },
+    { year: "2023", kind: "Education", title: "Started computer engineering", text: "Joined Biruni University. First programs were object-oriented Java: a bank account, a pizza order, a library of books and authors." },
+    { year: "2024", kind: "Teaching", title: "Taught a Docker workshop", text: "Ran it for the university technology club, where I also worked on design and events." },
+    { year: "2025", kind: "Work", title: "Joined Synergy Maze AI", text: "Began teaching software and contributing to .NET Core backends." },
+    { year: "2025", kind: "Engineering", title: "Learned to read images as numbers", text: "Classified textures from hand-built features. The same idea later sorted malware files that had been turned into images." },
+    { year: "2026", kind: "Research", title: "Presented a research paper", text: "Spoke at ICCSDFAI 2026 in Istanbul about grading diabetic retinopathy with an ensemble of deep learning models.",
+      photo: { src: "/img/iccsdfai-2026.webp", alt: "Zahra standing in front of the ICCSDFAI 2026 conference banner", w: 1600, h: 1288 } },
+    { year: "2026", kind: "Work", title: "Interned at FINRIX", text: "Worked across React interfaces, APIs and PostgreSQL." },
+    { year: "2026", kind: "Engineering", title: "Finished the first DermaCare prototype", text: "A graduation project built with two teammates, an academic advisor and an industry partner." },
+  ],
+  vision: [
+    { when: "Next", title: "Graduate, and take DermaCare further", text: "Complete the degree in 2027 and continue the research behind the prototype." },
+    { when: "Then", title: "Grow ZED, shape Espergas", text: "ZED is a pilates and yoga equipment brand with a live store. Espergas is still an idea: a name under which I want to develop different projects." },
+    { when: "Long term", title: "Lead products built on AI, data and software", text: "Become an engineer and founder who turns the three into products that can scale." },
+  ],
+  archive: [
+    { title: "WaiterMind Agents", text: "Restaurant recommendations from genetic algorithms and fuzzy scoring. Team project.", href: "https://github.com/zhrespar/waitermind_agents", cats: ["AI"] },
+    { title: "ZED SmartFit", text: "A simulated ESP32 smart gym with a web-based digital twin.", href: "https://github.com/zhrespar/ZED-SmartFit", cats: ["Systems", "Software"] },
+    { title: "MaleVis malware classification", text: "26 classes told apart by texture. 92.79% accuracy in 10-fold cross-validation.", href: "https://github.com/zhrespar/MaleVis-Malware-Image-Classification", cats: ["AI", "Research"] },
+    { title: "GLCM texture analysis", text: "How the angle of measurement changes texture classification on a small image set.", href: "https://github.com/zhrespar/glcm-feature-engineering-texture-ml", cats: ["AI", "Research"] },
+    { title: "Real-time motion analysis", text: "Joint angles from a phone camera for rehabilitation exercises. In development.", href: "https://github.com/zhrespar/real-time-motion-analysis-ai", cats: ["AI", "Research"] },
+    { title: "Gym management system", text: "Members, packages and classes with ASP.NET Core and Azure SQL.", href: "https://github.com/zhrespar/SPOR-SALONU-FULL-STACK-WEB-UYGULAMASI-ASP.NET-CORE-AZURE-SQL-", cats: ["Software"] },
+  ],
+};

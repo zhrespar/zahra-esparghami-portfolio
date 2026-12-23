@@ -1,0 +1,43 @@
+---
+title: FocusTrack AI
+summary: A model that predicts focus from computer use, and the investigation that showed its first scores were too good.
+status: Research
+year: "2026"
+role: Developer
+categories: [AI, Research]
+order: 3
+repo: https://github.com/zhrespar/FocusTrack-AI
+system:
+  - { step: Behavior records, detail: "43,200+ from 15 users" }
+  - { step: Feature engineering, detail: "Typing, mouse, idle time, switching" }
+  - { step: Split by session, detail: No session on both sides }
+  - { step: Compare models, detail: "Classical and deep learning" }
+  - { step: Final model, detail: Tuned logistic regression }
+---
+## Problem
+
+Can ordinary signals such as typing, scrolling, idle time and switching between apps show whether someone is working productively?
+
+## Context
+
+The project covers the full path: creating a dataset, preparing it, training classifiers and regressors, and preparing a demo. Part of the behavioral data is simulated.
+
+## Research
+
+A normal random split gave very high scores. The reason was that records from the same session could land in both the training and the test data. The model was partly being tested on sessions it had already seen.
+
+## Strategy
+
+Rebuild the evaluation before improving the model. Whole sessions go to one side or the other, and class balancing touches the training data only.
+
+## Technology
+
+Pandas and scikit-learn handled the pipeline and classical models. TensorFlow ran the neural networks. Weighted F1 guided the final choice because the classes are uneven.
+
+## Verified results
+
+Under the stricter test, a tuned logistic regression gave the most balanced performance, ahead of heavier models. It was also fast enough for a demo.
+
+## Learnings
+
+A surprisingly good result is a reason to look again. And once the test is fair, a simple model can be the right answer.

@@ -1,0 +1,46 @@
+---
+title: Multi-agent enterprise platform
+summary: A cloud architecture in which AI agents can suggest actions, but never carry out a risky one alone.
+status: Design only
+year: "2026"
+role: Co-designer
+team: With Mohammadparsa Malek and Nardin Faridasl
+categories: [Systems, AI]
+order: 5
+repo: https://github.com/zhrespar/multi-agent-enterprise-cloud-platform
+images:
+  - { src: /img/agents.jpg, alt: "Dashboard of the local multi-agent simulation", w: 1600, h: 1000 }
+system:
+  - { step: Business request, detail: From one of 20 units }
+  - { step: Agent proposes, detail: 22 logical agents }
+  - { step: Policy check, detail: "Roles, guardrails, risk" }
+  - { step: Human approval, detail: For high-risk actions }
+  - { step: Service executes, detail: Deterministic and logged }
+---
+## Problem
+
+A company with many business units wants AI to automate its work without handing control to a model that can be wrong or manipulated.
+
+## Context
+
+This was a cloud computing project at Biruni University in fall 2026. The main output is an architecture report with 14 diagrams and a cost model. Nothing was deployed to a real cloud account.
+
+## Strategy
+
+AI proposes, deterministic services execute. High-risk actions stop and wait for a person.
+
+## Technology
+
+The design uses AWS container services across two availability zones, with business logic kept free of cloud-specific code so it could move elsewhere.
+
+## Execution
+
+A local FastAPI simulation with mock agents and synthetic data covers five scenarios, including approval, retries, blocked prompt injection and a tamper-evident audit log.
+
+## Verified results
+
+15 automated tests pass in the local simulation, according to the project documentation. Costs and availability in the report are estimates.
+
+## Learnings
+
+The important design decision is where an agent's authority ends. Once that is fixed, the rest of the architecture has something to protect.

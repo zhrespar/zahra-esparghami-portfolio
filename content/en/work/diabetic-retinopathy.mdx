@@ -1,0 +1,51 @@
+---
+title: Grading diabetic retinopathy
+summary: Four deep learning models vote on how far an eye disease has progressed, from a single retinal image.
+status: Research
+year: "2026"
+role: Researcher and co-author
+team: With Mohammadparsa Malek and Ozan Duru, supervised by Özgür Koray Şahingöz
+categories: [AI, Research]
+order: 2
+repo: https://github.com/zhrespar/diabetic-retinopathy-ensemble-deep-learning
+system:
+  - { step: Retinal image, detail: "35,126 EyePACS images" }
+  - { step: Four networks, detail: "ConvNeXt, two EfficientNets, Swin" }
+  - { step: Weighted vote, detail: "0.50, 0.30, 0.15, 0.05" }
+  - { step: Severity score, detail: A continuous 0 to 4 }
+  - { step: Final grade, detail: Tuned thresholds }
+---
+## Problem
+
+Diabetic retinopathy is a leading cause of preventable vision loss. Grading it by eye takes a specialist, and two specialists may disagree.
+
+## Context
+
+The work was carried out at Biruni University within TÜBİTAK's 2209-A undergraduate research program. I presented the paper, "An Ensemble-Based Deep Learning Framework for Automated Diabetic Retinopathy Grading from Retinal Fundus Images", at ICCSDFAI 2026 in Istanbul.
+
+## Research
+
+The five grades have an order. Calling a severe case healthy is a far worse mistake than being one grade out, so quadratic weighted kappa, which punishes distant errors more, was chosen as a primary measure.
+
+## Strategy
+
+Combine models that see differently instead of looking for one perfect model. Then turn their vote into a continuous severity score and tune where each grade begins.
+
+## Technology
+
+PyTorch trained the networks and OpenCV prepared the images. Class balancing and mixup helped with the rare, severe grades.
+
+## Reported results
+
+| Measure | Result |
+|---|---|
+| Quadratic weighted kappa | 0.93 |
+| Accuracy | 90% |
+| Balanced accuracy | 78% |
+| Macro F1 | 76% |
+
+These are the figures reported in the project repository, which describes a training and validation split and no separate external test. Independent validation is still needed.
+
+## Learnings
+
+The gap between 90% accuracy and 78% balanced accuracy is the important part. The rare grades remain harder, and a single headline number would hide that.
