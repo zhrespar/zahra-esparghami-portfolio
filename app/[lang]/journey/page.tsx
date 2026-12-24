@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Picture } from "@/components/picture";
 import { ChapterRail } from "@/components/chapter-rail";
 import { Loupe } from "@/components/loupe";
 import { PageTitle } from "@/components/page-title";
@@ -44,7 +43,6 @@ export default async function Page({ params }: Props) {
                 ))}
               </ol>
             )}
-            {i === 2 && <Picture src="/img/iccsdfai-2026.webp" alt={s.research.paperAlt} width={1600} height={1288} sizes="(min-width:768px) 34rem, 90vw" className="mt-10 w-full max-w-[34rem] rounded-md border border-line" />}
           </section>
         ))}
       </div>

@@ -102,7 +102,7 @@ export const tr: Site = {
     { img: g("social"), place: "Marka, pazarlama ve sosyal medya", where: "Farklı şirketler için", when: "Öğrenimimle birlikte", what: "Marka yönetimi, pazarlama ve sosyal medya yönetimi: bir markanın ne söyleyeceğine ve nasıl görüneceğine karar vermek, hesaplarını tutarlı tutmak." },
     { img: g("bispark"), place: "TIEC Biruni", where: "Teknoloji ve Bilişim Mühendisliği Kulübü, Biruni Üniversitesi", when: "Öğrencilik yılları", what: "Kulübün sosyal medyası, grafik tasarımı, içerik stratejisi ve marka çalışmaları. 2024’te Docker atölyesinde eğitmenlik yaptım, BISPARK Mühendislik ve Teknoloji Zirvesi’ni düzenleyen ekipte yer aldım." },
     { img: g("synergy"), place: "Synergy Maze AI", where: "Biruni Teknopark, İstanbul", when: "2025’ten beri", what: "Yazılım eğitmeni ve geliştirici. Java, web, veritabanı ve algoritma dersleri veriyor, .NET Core backend geliştirmeye katkı sağlıyor, işleri Jira ile yönetiyor, AR-GE ürünlerinde ve dokümantasyonda görev alıyorum." },
-    { img: g("campus"), place: "FINRIX", where: "Boğaziçi Üniversitesi Teknopark, İstanbul", when: "2026", what: "Yazılım geliştirme stajı. Şirketin web arayüzünü React ile yeniledim, API’ler üzerinden veri toplayıp işledim ve bir PostgreSQL veritabanı tasarladım." },
+    { img: g("internship"), place: "FINRIX", where: "Boğaziçi Üniversitesi Teknopark, İstanbul", when: "2026", what: "Yazılım geliştirme stajı. Şirketin web arayüzünü React ile yeniledim, API’ler üzerinden veri toplayıp işledim ve bir PostgreSQL veritabanı tasarladım." },
     { img: g("artbank"), place: "Art Bank", where: "Freelance, Mohammadparsa Malek ile", when: "2026", what: "Türkiye’nin dijital sanat arşivi için arayüz tasarımı ve full stack geliştirme: sanatçı profilleri, üyelikler ve yönetim panelleri." },
   ],
   education: [
@@ -174,7 +174,7 @@ export const tr: Site = {
           { when: "2025", img: g("glcm"), title: "Görüntüyü sayı olarak okumayı öğrendim", text: "Dokuları kendi çıkardığım özelliklerle sınıflandırdım. Aynı fikir daha sonra görüntüye çevrilmiş zararlı yazılımları ayırt etti." },
           { when: "2025", img: g("synergy"), title: "Synergy Maze AI’ye katıldım", text: "Yazılım öğretmeye ve .NET Core backend geliştirmeye başladım." },
           { when: "2026", img: g("paper"), title: "Bir araştırma bildirisi sundum", text: "İstanbul’daki ICCSDFAI 2026’da, diyabetik retinopatinin derin öğrenme topluluğuyla derecelendirilmesini anlattım." },
-          { when: "2026", img: g("campus"), title: "FINRIX’te staj yaptım", text: "Boğaziçi Teknopark’ta React arayüzleri, API’ler ve PostgreSQL ile çalıştım." },
+          { when: "2026", img: g("internship"), title: "FINRIX’te staj yaptım", text: "Boğaziçi Teknopark’ta React arayüzleri, API’ler ve PostgreSQL ile çalıştım." },
           { when: "2026", img: g("derma"), title: "İlk DermaCare prototipini tamamladık", text: "İki ekip arkadaşım, bir akademik danışman ve bir sanayi ortağıyla geliştirdiğimiz bitirme projesi." },
         ] },
       { title: "Mühendisliğin ötesi", text: ["Kodun yanında başka bir soru büyümeye devam etti: Bir işletme neden yürür, diğeri neden yürümez?", "Öğretmek, tasarlamak, markalar ve pazarlama, cevabı pratikte arama biçimimdi."],
