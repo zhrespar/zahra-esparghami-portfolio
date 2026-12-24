@@ -28,6 +28,9 @@
   ::selection { background: var(--fill); color: var(--on-fill); }
 }
 
+/* The page behind an open picture stays where it is. */
+html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+
 @utility box { background: color-mix(in srgb, var(--bg) 92%, var(--ink)); border: 1px solid var(--line); border-radius: .375rem; }
 @utility chip { display: inline-flex; align-items: center; min-height: 1.75rem; padding: .1rem .7rem; font-size: .78rem; border: 1px solid var(--line); border-radius: .3rem; }
 @utility btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.9rem; padding: .5rem 1.5rem; font-weight: 500; border: 1px solid var(--line); border-radius: .375rem; background: color-mix(in srgb, var(--bg) 92%, var(--ink)); transition: background-color .2s, color .2s; &:hover { background: var(--fill); color: var(--on-fill); } }

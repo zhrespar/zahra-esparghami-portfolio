@@ -28,12 +28,13 @@ export function Field() {
     };
     const loop = (t: number) => { raf = requestAnimationFrame(loop); if (t - last > 40) { last = t; draw(t); } };
     const run = () => { cancelAnimationFrame(raf); if (getPrefs().motion === "calm" || document.hidden) draw(0); else raf = requestAnimationFrame(loop); };
-    const size = () => { w = cv.width = innerWidth; h = cv.height = innerHeight; draw(last); };
+    // The canvas keeps the height of the largest viewport, so a toolbar that hides while scrolling does not stretch or redraw it.
+    const size = () => { if (w === cv.clientWidth && h === cv.clientHeight) return; w = cv.width = cv.clientWidth; h = cv.height = cv.clientHeight; draw(last); };
     const move = (e: PointerEvent) => { mx = e.clientX; my = e.clientY; };
     size(); run();
     const off = onPrefs(run);
     addEventListener("resize", size); addEventListener("pointermove", move, { passive: true }); document.addEventListener("visibilitychange", run);
     return () => { cancelAnimationFrame(raf); off(); removeEventListener("resize", size); removeEventListener("pointermove", move); document.removeEventListener("visibilitychange", run); };
   }, []);
-  return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 -z-10 h-full w-full opacity-45 [mask-image:radial-gradient(60rem_34rem_at_38%_34%,#000_20%,transparent),radial-gradient(42rem_30rem_at_82%_78%,#000,transparent)]" />;
+  return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-lvh w-full opacity-45 [mask-image:radial-gradient(60rem_34rem_at_38%_34%,#000_20%,transparent),radial-gradient(42rem_30rem_at_82%_78%,#000,transparent)]" />;
 }

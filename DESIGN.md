@@ -168,7 +168,7 @@ Every project, job and event has a small picture seen through a magnifying glass
 
 **Two depths.** Five projects have a full case study. The others are described in place, with their tools and code. Nothing is hidden behind a button.
 
-**Real pictures.** Sixteen projects have a strip of their own pictures: website pages, app screens, diagrams, charts and circuits. A picture opens in a larger view that works with the mouse, touch, and the arrow and Escape keys. For ZED Sport the website comes first, because the store is the work, not the box. Projects without a picture keep their drawing.
+**Real pictures.** Sixteen projects have a strip of their own pictures: website pages, app screens, diagrams, charts and circuits. A picture opens in a larger view that works with the mouse, touch, and the arrow and Escape keys. The frame has its final size from the first moment and shows the small copy until the large one arrives, so nothing jumps on a slow phone. For ZED Sport the website comes first, because the store is the work, not the box. Projects without a picture keep their drawing.
 
 ## The journey in chapters
 

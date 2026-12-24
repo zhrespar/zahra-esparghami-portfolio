@@ -92,14 +92,15 @@ export function Portrait({ alt }: { alt: string }) {
       };
       const loop = (t: number) => { paint(t); raf = requestAnimationFrame(loop); };
       const setup = () => {
-        const dpr = Math.min(devicePixelRatio, 2), b = cv.getBoundingClientRect();
-        cv.width = b.width * dpr; cv.height = b.height * dpr;
+        const dpr = Math.min(devicePixelRatio, 2), b = cv.getBoundingClientRect(), pw = Math.round(b.width * dpr), ph = Math.round(b.height * dpr);
+        // Setting the size also clears the canvas, so do it only when the size is new.
+        if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
         gl.viewport(0, 0, cv.width, cv.height);
         const wide = innerWidth >= 960, W = b.width, H = b.height;
         // Pixels per unit. On a wide screen the figure fills the space between the introduction and the facts.
         const from = wide ? W * 0.055 + Math.min(W * 0.25, 384) + 4 : W * 0.04, to = wide ? W * 0.935 - 240 + (W < 1200 ? -10 : 76) : W * 0.96;
         const top = wide ? 122 : 4, bottom = H - (wide ? 100 : 4), unit = Math.min((to - from) / 2.17, (bottom - top) / 1.94);
-        kx = (2 * unit) / W; ky = (2 * unit) / H; sway = wide ? 0.05 : 0.13;
+        kx = (2 * unit) / W; ky = (2 * unit) / H; sway = 0.05;
         ox = (from + to + 0.29 * unit) / W - 1; oy = 1 - (top + bottom - 0.05 * unit) / H;
         gl.uniform2f(U.scale, kx, ky); gl.uniform2f(U.off, ox, oy);
         gl.uniform1f(U.size, Math.max(1.25, unit / 185) * dpr);
@@ -108,7 +109,7 @@ export function Portrait({ alt }: { alt: string }) {
         gl.uniform1f(U.light, light ? 1 : 0);
         INKS[light ? "ivory" : "dark"].forEach((c, i) => gl.uniform3fv([U.deep, U.mid, U.high][i], rgb(c)));
         cancelAnimationFrame(raf);
-        if (getPrefs().motion === "calm") paint(0); else if (!document.hidden) raf = requestAnimationFrame(loop);
+        if (getPrefs().motion === "calm") paint(0); else if (!document.hidden) loop(performance.now());
       };
       const retheme = () => {
         const theme = getPrefs().theme;
@@ -119,6 +120,7 @@ export function Portrait({ alt }: { alt: string }) {
         }).catch(() => {});
       };
       const move = (e: PointerEvent) => {
+        if (e.pointerType === "touch") return; // A finger here is scrolling the page, not pointing at the figure.
         const b = cv.getBoundingClientRect();
         tx = ((e.clientX - b.left) / b.width) * 2 - 1; ty = 1 - ((e.clientY - b.top) / b.height) * 2;
         heat = Math.min(1, heat + 0.12);

@@ -27,16 +27,17 @@ export default async function Home({ params }: Props) {
   );
   return (
     <>
-      <div data-behind className="relative isolate min-h-svh pb-32 lg:h-svh lg:min-h-[38rem] lg:overflow-hidden lg:pb-0">
+      {/* On phones the figure is sized by the width. A height in svh changes in some browsers when the toolbar hides while scrolling. */}
+      <div data-behind className="[--figure:min(calc(82.3vw+.5rem),34rem)] relative isolate min-h-svh pb-32 lg:h-svh lg:min-h-[38rem] lg:overflow-hidden lg:pb-0">
         <div aria-hidden className="absolute inset-0 -z-10 lg:inset-3 lg:end-1/2">
-          <div className="h-[44svh] w-1/2 bg-panel max-lg:absolute max-lg:start-0 max-lg:top-20 max-lg:opacity-90 lg:h-full lg:w-full" />
+          <div className="h-(--figure) w-1/2 bg-panel max-lg:absolute max-lg:start-0 max-lg:top-20 max-lg:opacity-90 lg:h-full lg:w-full" />
         </div>
 
         <div className="absolute end-10 top-7 z-20 hidden w-[42%] overflow-hidden border-y border-line py-1.5 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] lg:block">
           <div className="ticker flex w-max">{ticker(false)}{ticker(true)}</div>
         </div>
 
-        <div className="h-[44svh] pt-20 max-lg:box-content lg:absolute lg:inset-0 lg:-z-[5] lg:h-full lg:p-0">
+        <div className="h-(--figure) pt-20 max-lg:box-content lg:absolute lg:inset-0 lg:-z-[5] lg:h-full lg:p-0">
           <Portrait alt={t.portraitAlt} />
         </div>
 
