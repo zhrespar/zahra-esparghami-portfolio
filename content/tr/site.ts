@@ -111,14 +111,14 @@ export const tr: Site = {
     { name: "Marka ve pazarlama", why: "Bir ürünün kimin için olduğunu anlamak ve bunu açıkça söylemek için.", tools: "Marka yönetimi, Sosyal medya, Grafik tasarım" },
   ],
   experience: [
-    { img: g("edge"), place: "Numanufacturing", where: "Fiziksel yapay zekâ ve endüstriyel IoT", when: "Öğrenimimle birlikte", what: "Şirket; sensörleri, makineleri ve üretim hatlarını cihaz üzerinde çalışan yapay zekâyla birleştiriyor. Benim alanım otomasyon ve donanım tarafındaki yazılım: IoT cihazlarında çalışan uygulamalar ve o donanıma uygun yazılım tasarımı." },
-    { img: g("trairx"), place: "TrairX Technology", where: "Yazılım, yapay zekâ ve dijital görünürlük, İstanbul", when: "2026", what: "Müşteri siteleri ve otomasyon sistemleri tasarlayıp geliştiriyorum. Milano Alfa Romeo ve Belleva Beauty Lab sitelerinin tasarımı, kodu ve arama altyapısı ile birden çok işletmeye hizmet edecek bir sosyal medya otomasyon platformunun mimarisi üzerinde çalıştım." },
     { img: g("tutor"), place: "Özel ders, Espergas", where: "Birebir dersler", when: "Başladığım yer", what: "İlk mesleğim. Espergas adıyla ve kendine ait küçük bir web sitesiyle matematik, Türkçe ve İngilizce özel dersleri verdim." },
     { img: g("social"), place: "Marka, pazarlama ve sosyal medya", where: "Farklı şirketler için", when: "Öğrenimimle birlikte", what: "Marka yönetimi, pazarlama ve sosyal medya yönetimi: bir markanın ne söyleyeceğine ve nasıl görüneceğine karar vermek, hesaplarını tutarlı tutmak." },
     { img: g("bispark"), place: "TIEC Biruni", where: "Teknoloji ve Bilişim Mühendisliği Kulübü, Biruni Üniversitesi", when: "Öğrencilik yılları", what: "Kulübün sosyal medyası, grafik tasarımı, içerik stratejisi ve marka çalışmaları. 2024’te Docker atölyesinde eğitmenlik yaptım, BISPARK Mühendislik ve Teknoloji Zirvesi’ni düzenleyen ekipte yer aldım." },
     { img: g("synergy"), place: "Synergy Maze AI", where: "Biruni Teknopark, İstanbul", when: "2025’ten beri", what: "Yazılım eğitmeni ve geliştirici. Java, web, veritabanı ve algoritma dersleri veriyor, .NET Core backend geliştirmeye katkı sağlıyor, işleri Jira ile yönetiyor, AR-GE ürünlerinde ve dokümantasyonda görev alıyorum." },
     { img: g("internship"), place: "FINRIX", where: "Boğaziçi Üniversitesi Teknopark, İstanbul", when: "2026", what: "Yazılım geliştirme stajı. Şirketin web arayüzünü React ile yeniledim, API’ler üzerinden veri toplayıp işledim ve bir PostgreSQL veritabanı tasarladım." },
     { img: g("artbank"), place: "Art Bank", where: "Freelance, Mohammadparsa Malek ile", when: "2026", what: "Türkiye’nin dijital sanat arşivi için arayüz tasarımı ve full stack geliştirme: sanatçı profilleri, üyelikler ve yönetim panelleri." },
+    { img: g("edge"), place: "Numanufacturing", where: "Fiziksel yapay zekâ ve endüstriyel IoT", when: "", what: "Şirket; sensörleri, makineleri ve üretim hatlarını cihaz üzerinde çalışan yapay zekâyla birleştiriyor. Benim alanım otomasyon ve donanım tarafındaki yazılım: IoT cihazlarında çalışan uygulamalar ve o donanıma uygun yazılım tasarımı." },
+    { img: g("trairx"), place: "TrairX Technology", where: "Yazılım, yapay zekâ ve dijital görünürlük, İstanbul", when: "2026", what: "Tasarımdan koda müşteri siteleri ve otomasyon sistemleri. Milano Alfa Romeo ve Belleva Beauty Lab sitelerinin tasarımı, kodu ve arama altyapısı ile birden çok işletmeye hizmet edecek bir sosyal medya otomasyon platformunun mimarisi üzerinde çalıştım." },
   ],
   education: [
     { place: "Biruni Üniversitesi", what: "Bilgisayar Mühendisliği, lisans", when: "2023 – 2027, bekleniyor" },
@@ -195,8 +195,8 @@ export const tr: Site = {
           { when: "2025", img: g("synergy"), title: "Synergy Maze AI’ye katıldım", text: "Yazılım öğretmeye ve .NET Core backend geliştirmeye başladım." },
           { when: "2026", img: g("paper"), title: "Bir araştırma bildirisi sundum", text: "İstanbul’daki ICCSDFAI 2026’da, diyabetik retinopatinin derin öğrenme topluluğuyla derecelendirilmesini anlattım." },
           { when: "2026", img: g("internship"), title: "FINRIX’te staj yaptım", text: "Boğaziçi Teknopark’ta React arayüzleri, API’ler ve PostgreSQL ile çalıştım." },
-          { when: "Bu sırada", img: g("edge"), title: "Yazılımı donanımla buluşturdum", text: "Numanufacturing’de otomasyon ve IoT cihazları için yazılım üzerine çalıştım." },
           { when: "2026", img: g("derma"), title: "İlk DermaCare prototipini tamamladık", text: "İki ekip arkadaşım, bir akademik danışman ve bir sanayi ortağıyla geliştirdiğimiz bitirme projesi." },
+          { when: "Son olarak", img: g("edge"), title: "Yazılımı donanımla buluşturdum", text: "Numanufacturing’de otomasyon ve IoT cihazları için yazılım üzerine çalıştım." },
         ] },
       { title: "Mühendisliğin ötesi", text: ["Kodun yanında başka bir soru büyümeye devam etti: Bir işletme neden yürür, diğeri neden yürümez?", "Öğretmek, tasarlamak, markalar ve pazarlama, cevabı pratikte arama biçimimdi."],
         moments: [

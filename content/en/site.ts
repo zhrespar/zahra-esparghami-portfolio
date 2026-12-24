@@ -109,14 +109,14 @@ export const en = {
     { name: "Brand and marketing", why: "To understand who a product is for, and to say it clearly.", tools: "Brand management, social media, graphic design" },
   ],
   experience: [
-    { img: g("edge"), place: "Numanufacturing", where: "Physical AI and industrial IoT", when: "Alongside my studies", what: "The company connects sensors, machines and production lines with AI that runs on the device. My side of it is automation and software close to the hardware: applications that run on IoT devices, and software designed to fit them." },
-    { img: g("trairx"), place: "TrairX Technology", where: "Software, AI and digital visibility, Istanbul", when: "2026", what: "I design and develop client websites and automation systems. I worked on the design, code and search foundations of the Milano Alfa Romeo and Belleva Beauty Lab sites, and on the architecture of a social media automation platform meant to serve many businesses." },
     { img: g("tutor"), place: "Private tutoring, Espergas", where: "One-to-one lessons", when: "Where I started", what: "My first profession. I taught mathematics, Turkish and English one to one, under the name Espergas and with a small website of its own." },
     { img: g("social"), place: "Brand, marketing and social media", where: "For different companies", when: "Alongside my studies", what: "Brand management, marketing and social media management: deciding what a brand says, how it looks, and keeping its accounts consistent." },
     { img: g("bispark"), place: "TIEC Biruni", where: "Technology and Information Engineering Club, Biruni University", when: "Student years", what: "Social media, graphic design, content strategy and branding for the club. Taught a Docker workshop in 2024 and was part of the team that organized the BISPARK engineering and technology summit." },
     { img: g("synergy"), place: "Synergy Maze AI", where: "Biruni Teknopark, Istanbul", when: "From 2025", what: "Software instructor and developer. Teaching Java, web, databases and algorithms, contributing to .NET Core backends, managing work in Jira, and taking part in R&D products and their documentation." },
     { img: g("internship"), place: "FINRIX", where: "Boğaziçi University Teknopark, Istanbul", when: "2026", what: "Software development internship. Rebuilt the company’s web interface with React, collected and processed data through APIs, and designed a PostgreSQL database." },
     { img: g("artbank"), place: "Art Bank", where: "Freelance, with Mohammadparsa Malek", when: "2026", what: "Interface design and full-stack development for a digital archive of Turkish art: artist profiles, memberships and admin panels." },
+    { img: g("edge"), place: "Numanufacturing", where: "Physical AI and industrial IoT", when: "", what: "The company connects sensors, machines and production lines with AI that runs on the device. My side of it is automation and software close to the hardware: applications that run on IoT devices, and software designed to fit them." },
+    { img: g("trairx"), place: "TrairX Technology", where: "Software, AI and digital visibility, Istanbul", when: "2026", what: "Client websites and automation systems, from design to code. I worked on the design, code and search foundations of the Milano Alfa Romeo and Belleva Beauty Lab sites, and on the architecture of a social media automation platform meant to serve many businesses." },
   ],
   education: [
     { place: "Biruni University", what: "BSc Computer Engineering", when: "2023 to 2027, expected" },
@@ -193,8 +193,8 @@ export const en = {
           { when: "2025", img: g("synergy"), title: "Joined Synergy Maze AI", text: "Began teaching software and contributing to .NET Core backends." },
           { when: "2026", img: g("paper"), title: "Presented a research paper", text: "Spoke at ICCSDFAI 2026 in Istanbul about grading diabetic retinopathy with an ensemble of deep learning models." },
           { when: "2026", img: g("internship"), title: "Interned at FINRIX", text: "Worked across React interfaces, APIs and PostgreSQL at Boğaziçi Teknopark." },
-          { when: "Alongside", img: g("edge"), title: "Brought software to hardware", text: "Worked at Numanufacturing on automation and software for IoT devices." },
           { when: "2026", img: g("derma"), title: "Finished the first DermaCare prototype", text: "A graduation project built with two teammates, an academic advisor and an industry partner." },
+          { when: "Most recently", img: g("edge"), title: "Brought software to hardware", text: "Worked at Numanufacturing on automation and software for IoT devices." },
         ] },
       { title: "Beyond engineering", text: ["Next to the code, another question kept growing: why does one business work, and another one not?", "Teaching, design, brands and marketing were my way of looking for the answer in practice."],
         moments: [

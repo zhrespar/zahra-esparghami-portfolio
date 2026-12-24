@@ -76,7 +76,7 @@ export default async function Page({ params }: Props) {
                 <div>
                   <h3 lang={nameLang(e.place)} className="text-2xl">{e.place}</h3>
                   <p className="text-sm text-dim">{e.where}</p>
-                  <p className="mt-1 text-sm">{e.when}</p>
+                  {e.when && <p className="mt-1 text-sm">{e.when}</p>}
                   <p className="mt-2 max-sm:text-sm">{e.what}</p>
                 </div>
               </li>
