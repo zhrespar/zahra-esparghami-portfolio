@@ -19,6 +19,8 @@ const schema = z.object({
   repo: z.url().optional(),
   live: z.url().optional(),
   images: z.array(z.object({ src: z.string(), alt: z.string(), w: z.number(), h: z.number() })).default([]),
+  /** How many gallery pictures the cover already shows. */
+  gallerySkip: z.number().default(0),
   system: z.array(z.object({ step: z.string(), detail: z.string() })).min(2),
 });
 export type Work = z.infer<typeof schema> & { slug: string; body: string };

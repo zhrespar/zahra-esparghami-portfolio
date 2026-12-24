@@ -2,12 +2,16 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Loupe } from "@/components/loupe";
+import { Shots } from "@/components/shots";
 import type { Site } from "@/content/en/site";
 import { nameLang } from "@/lib/names";
 
 type Case = { title: string; summary: string; href: string; cats: string[]; status: string; img: string };
 
-export function WorkIndex({ items, archive, cats, s }: { items: Case[]; archive: Site["archive"]; cats: readonly string[]; s: Pick<Site, "ui" | "work" | "category"> }) {
+/** Pictures are filed under the address of a case study, or under the name of the glass picture. */
+const key = (path: string) => path.split("/").pop()!.replace(/\.\w+$/, "");
+
+export function WorkIndex({ lang, items, archive, cats, s }: { lang: string; items: Case[]; archive: Site["archive"]; cats: readonly string[]; s: Pick<Site, "ui" | "work" | "category"> }) {
   const [cat, setCat] = useState("All");
   const keep = (i: { cats: string[] }) => cat === "All" || i.cats.includes(cat);
   const cases = items.filter(keep), rest = archive.filter(keep);
@@ -31,6 +35,7 @@ export function WorkIndex({ items, archive, cats, s }: { items: Case[]; archive:
                   <p className="mt-3 text-sm">{w.summary}</p>
                 </div>
               </Link>
+              <div className="-mt-2 pb-8 sm:ps-[14.25rem]"><Shots id={key(w.href)} lang={lang} title={w.title} t={s.ui} /></div>
             </li>
           ))}
         </ul>
@@ -38,21 +43,19 @@ export function WorkIndex({ items, archive, cats, s }: { items: Case[]; archive:
       {rest.length > 0 && (
         <section id="more" className="mt-16 scroll-mt-36">
           <h2 className={big}>{s.work.more}</h2>
-          <ul className="mt-6 grid gap-x-10 xl:grid-cols-2">
+          <ul className="mt-6">
             {rest.map((w) => (
-              <li key={w.title} className="rise grid grid-cols-[6.5rem_minmax(0,1fr)] items-start gap-x-5 sm:grid-cols-[8rem_minmax(0,1fr)] border-t border-line py-7">
+              <li key={w.title} className="rise grid grid-cols-[6.5rem_minmax(0,1fr)] items-start gap-x-5 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-x-9 border-t border-line py-9">
                 <Loupe src={w.img} />
                 <div className="min-w-0">
-                  <h3 lang={nameLang(w.title)} className="text-xl">{w.title}</h3>
+                  <h3 lang={nameLang(w.title)} className="text-[clamp(1.4rem,1.9vw,1.9rem)]">{w.title}</h3>
                   <p className="mt-1.5 text-xs text-dim">{w.status}{w.year && `, ${w.year}`}</p>
                   <p className="mt-2 text-sm">{w.text}</p>
-                  <details className="group mt-2 text-sm">
-                    <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 font-medium [&::-webkit-details-marker]:hidden"><span aria-hidden className="grid size-5 place-items-center rounded-full border border-dim leading-none transition-transform group-open:rotate-45">+</span>{s.work.details}</summary>
-                    <ul className="mt-1 grid gap-2">{w.points.map((p) => <li key={p} className="ps-[2ch] -indent-[2ch]">&gt; {p}</li>)}</ul>
-                    <p className="mt-3 text-dim">{w.tools}</p>
-                    {w.links.length > 0 && <p className="mt-2 flex flex-wrap gap-x-4">{w.links.map((l) => <a key={l} href={l} className="link inline-flex min-h-11 items-center font-medium">{w.links.length > 1 ? l.split("/").pop()!.replace(/-$/, "") : <>{s.work.code}<span className="sr-only">: {w.title}</span></>}</a>)}</p>}
-                  </details>
+                  <ul className="mt-3 grid gap-1.5 text-sm">{w.points.map((p) => <li key={p} className="ps-[2ch] -indent-[2ch]">&gt; {p}</li>)}</ul>
+                  <p className="mt-3 text-sm text-dim">{w.tools}</p>
+                  {w.links.length > 0 && <p className="mt-1 flex flex-wrap gap-x-4 text-sm">{w.links.map((l) => <a key={l} href={l} className="link inline-flex min-h-11 items-center font-medium">{w.links.length > 1 ? l.split("/").pop()!.replace(/-$/, "") || s.ui.visit : <>{s.work.code}<span className="sr-only">: {w.title}</span></>}</a>)}</p>}
                 </div>
+                <div className="col-span-2 mt-5 sm:col-span-1 sm:col-start-2"><Shots id={key(w.img)} lang={lang} title={w.title} t={s.ui} /></div>
               </li>
             ))}
           </ul>

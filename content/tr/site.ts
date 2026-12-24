@@ -136,10 +136,9 @@ export const tr: Site = {
 
   work: {
     intro: "Fikirden sisteme. Sistemden büyümeye.",
-    text: "CV’mdeki ve GitHub’ımdaki bütün projeler, her biri kendi küçük büyütecinin altında. Etiket, projenin bugün ne olduğunu söylüyor: yayında, prototip, araştırma ya da ders projesi. Bazılarında ekran görüntüsü yerine bir çizim var.",
+    text: "CV’mdeki ve GitHub’ımdaki bütün projeler, her biri kendi küçük büyütecinin altında. Etiket, projenin bugün ne olduğunu söylüyor: yayında, prototip, araştırma ya da ders projesi. Büyütmek için bir görsele dokun. Görseli olmayan projelerde bir çizim var.",
     cases: "Vaka çalışmaları",
     more: "Diğer projeler",
-    details: "Nasıl çalışıyor?",
     code: "Kodu gör",
   },
   archive: [
@@ -289,7 +288,7 @@ export const tr: Site = {
     welcome: "Hoş geldin", enterSound: "Sesli gir", enterQuiet: "Sessiz gir", ready: "Hazır", loading: "Portre yükleniyor",
     seeProjects: "Projelerimi gör", meet: "Beni tanı", glance: "Bir bakışta", degree: "Lisans", degreeYear: "4. sınıf", projects: "Bu sitedeki projeler",
     portraitAlt: "Zahra’nın binlerce ışık noktasıyla çizilmiş portresi; ceket ve beyaz gömlekle bir dizüstü bilgisayarın ve mikrofonun arkasında duruyor",
-    filter: "Projeleri filtrele", shown: "proje gösteriliyor", factStatus: "Durum", factYear: "Yıl", factRole: "Rolüm", factTeam: "Ekip", visit: "Siteyi ziyaret et", nextProject: "Sıradaki proje", results: "Sonuçlar",
+    filter: "Projeleri filtrele", shown: "proje gösteriliyor", factStatus: "Durum", factYear: "Yıl", factRole: "Rolüm", factTeam: "Ekip", visit: "Siteyi ziyaret et", photos: "Görseller", enlarge: "Büyüt", prev: "Önceki", next: "Sonraki", close: "Kapat", nextProject: "Sıradaki proje", results: "Sonuçlar",
     cut: "Ürün ya da sistem", cutText: "% ürün",
     splitRandom: "Rastgele bölme. Her oturum teste sızıyor.", splitFair: "Oturuma göre bölme. Test gerçekten görülmemiş.", splitNote: "Temsili çizim. Her satır bir oturum, dolu kareler test kayıtları.",
   },

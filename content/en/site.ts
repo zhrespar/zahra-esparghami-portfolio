@@ -134,10 +134,9 @@ export const en = {
 
   work: {
     intro: "Ideas into systems. Systems into growth.",
-    text: "Every project from my CV and GitHub, each under its own small magnifying glass. The label says what it is today: live, a prototype, research, or coursework. Some show a drawing instead of a screenshot.",
+    text: "Every project from my CV and GitHub, each under its own small magnifying glass. The label says what it is today: live, a prototype, research, or coursework. Choose a picture to see it larger. Projects without a picture show a drawing.",
     cases: "Case studies",
     more: "More projects",
-    details: "How it works",
     code: "View the code",
   },
   archive: [
@@ -287,7 +286,7 @@ export const en = {
     welcome: "Welcome", enterSound: "Enter with sound", enterQuiet: "Enter without sound", ready: "Ready", loading: "Loading the portrait",
     seeProjects: "See my projects", meet: "Meet Zahra", glance: "At a glance", degree: "BSc degree", degreeYear: "Year 4 of 4", projects: "Projects on this site",
     portraitAlt: "Portrait of Zahra drawn with thousands of points of light, standing behind a laptop and a microphone in a blazer and white shirt",
-    filter: "Filter projects", shown: "projects shown", factStatus: "Status", factYear: "Year", factRole: "My role", factTeam: "Team", visit: "Visit the site", nextProject: "Next project", results: "Results",
+    filter: "Filter projects", shown: "projects shown", factStatus: "Status", factYear: "Year", factRole: "My role", factTeam: "Team", visit: "Visit the site", photos: "Pictures", enlarge: "Enlarge", prev: "Previous", next: "Next", close: "Close", nextProject: "Next project", results: "Results",
     cut: "Product or system", cutText: "% product",
     splitRandom: "Random split. Every session leaks into the test.", splitFair: "Split by session. The test is truly unseen.", splitNote: "Illustration. Each row is a session; filled squares are test records.",
   },

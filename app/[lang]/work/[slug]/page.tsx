@@ -5,6 +5,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { PageTitle } from "@/components/page-title";
 import { SessionSplit } from "@/components/session-split";
+import { Shots } from "@/components/shots";
 import { TwoReadings } from "@/components/two-readings";
 import { getSite, locales, pageMeta, siteUrl } from "@/lib/i18n";
 import { nameLang } from "@/lib/names";
@@ -47,6 +48,7 @@ export default async function Page({ params }: Props) {
       <div className="focus-in px-5 pt-10 pb-40 lg:ms-[28vw] lg:w-[48vw] lg:px-0 lg:pt-[17svh]" style={{ "--d": 1 } as React.CSSProperties}>
         <p className="mb-10 text-xl leading-relaxed">{w.summary}</p>
         <TwoReadings images={w.images} system={w.system} t={t} />
+        <div className="mt-6"><Shots id={slug} skip={w.gallerySkip} lang={lang} title={w.title} t={t} large /></div>
         {slug === "focustrack" && <div className="mt-14"><SessionSplit t={t} /></div>}
         <div className="prose-case mt-14 max-w-[68ch]">
           <MDXRemote source={w.body} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}

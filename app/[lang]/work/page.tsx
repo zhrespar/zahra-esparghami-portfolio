@@ -22,7 +22,7 @@ export default async function Page({ params }: Props) {
       <div className="focus-in px-5 pt-8 pb-40 lg:ms-[17vw] lg:w-[54vw] lg:px-0 lg:pt-36">
         <p className="font-display text-[clamp(1.9rem,3.2vw,3.2rem)] leading-tight font-bold uppercase">{s.work.intro}</p>
         <p className="mt-4 mb-8 max-w-[60ch]">{s.work.text}</p>
-        <WorkIndex cats={categories} s={{ ui: s.ui, work: s.work, category: s.category }} archive={s.archive}
+        <WorkIndex lang={lang} cats={categories} s={{ ui: s.ui, work: s.work, category: s.category }} archive={s.archive}
           items={getAllWork(lang).map((w) => ({ title: w.title, summary: w.summary, status: s.status[w.status], cats: w.categories, href: `/${lang}/work/${w.slug}`, img: `/img/glass/${pictures[w.slug]}.webp` }))} />
       </div>
     </>
