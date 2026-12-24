@@ -65,7 +65,7 @@ export const tr: Site = {
       ["İnsan", "Teknoloji", "Matematik ve dil dersleri verdim, bugün yazılım öğretiyorum. Bir model de kendini açıklayabilmeli."],
       ["Düşünmek", "Kurmak", "Buradaki her vaka çalışması iki yüzü birden gösteriyor: ürünü ve arkasındaki sistemi."],
     ],
-    fieldsLead: "Çalıştığım yedi alan",
+    fieldsLead: "Çalıştığım sekiz alan",
     fieldsTitle: "ve nedenleri",
     experience: "Deneyim",
     education: "Eğitim",
@@ -103,10 +103,11 @@ export const tr: Site = {
   fields: [
     { name: "Otomasyon, gömülü sistemler ve IoT", why: "Donanıma uygun yazılımı tasarlamak; sensör verisini bir karara ve fiziksel bir tepkiye dönüştürmek için.", tools: "ESP32, MicroPython, Sensörler, I2C, PWM, Dijital ikiz" },
     { name: "Sistem tasarımı ve mimari", why: "Bir ürünün parçalarını, sınırlarını ve hata anında ne olacağını koddan önce belirlemek için.", tools: "AWS, Docker, REST API, Çok ajanlı sistemler, Veri modelleme" },
+    { name: "Web tasarımı ve full stack geliştirme", why: "Bir web sitesini ilk çizimden yayındaki ürüne kadar götürmek için: görünümü, arayüzü, sunucusu ve verisiyle.", tools: "Next.js, React, TypeScript, Node.js, PostgreSQL, Shopify" },
     { name: "Bilgisayarlı görü ve derin öğrenme", why: "Retina görüntülerini derecelendirmek, cildi analiz etmek ve hareketi telefon kamerasından okumak için.", tools: "PyTorch, TensorFlow, OpenCV, MediaPipe" },
     { name: "Makine öğrenmesi ve optimizasyon", why: "Sınıflandırmak, önermek ve elle denenemeyecek kadar geniş bir alanda aramak için.", tools: "scikit-learn, WEKA, Genetik algoritmalar, Bulanık mantık" },
     { name: "Yapay zekâ otomasyonu", why: "Tekrarlayan işi insanın üzerinden alırken kararı insanda bırakmak için.", tools: "Python, OpenAI API, RAG, Ajanlar" },
-    { name: "Yazılım, veri ve bulut", why: "Kayıtları tutarlı tutmak ve insanlara güvenilir bir ürün sunmak için.", tools: "FastAPI, ASP.NET Core, PostgreSQL, React, Flutter, Docker" },
+    { name: "Yazılım, veri ve bulut", why: "Kayıtları tutarlı tutmak ve insanlara güvenilir bir ürün sunmak için.", tools: "FastAPI, ASP.NET Core, PostgreSQL, Flutter, Docker" },
     { name: "Marka ve pazarlama", why: "Bir ürünün kimin için olduğunu anlamak ve bunu açıkça söylemek için.", tools: "Marka yönetimi, Sosyal medya, Grafik tasarım" },
   ],
   experience: [

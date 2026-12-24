@@ -63,7 +63,7 @@ export const en = {
       ["Human", "Technology", "I have taught maths and languages, and I teach software. A model should be able to explain itself, too."],
       ["Thinking", "Building", "Every case study here shows both sides: the product, and the system behind it."],
     ],
-    fieldsLead: "Seven fields I work in,",
+    fieldsLead: "Eight fields I work in,",
     fieldsTitle: "and why",
     experience: "Experience",
     education: "Education",
@@ -101,10 +101,11 @@ export const en = {
   fields: [
     { name: "Automation, embedded systems and IoT", why: "To design software that fits its hardware, and turn sensor readings into a decision and a physical response.", tools: "ESP32, MicroPython, sensors, I2C, PWM, digital twin" },
     { name: "System design and architecture", why: "To settle a product’s parts, limits and behavior under failure before the code.", tools: "AWS, Docker, REST API, multi-agent systems, data modeling" },
+    { name: "Web design and full-stack development", why: "To carry a website from the first sketch to a live product: its look, its interface, its server and its data.", tools: "Next.js, React, TypeScript, Node.js, PostgreSQL, Shopify" },
     { name: "Computer vision and deep learning", why: "To grade retinal images, analyze skin and read movement from a phone camera.", tools: "PyTorch, TensorFlow, OpenCV, MediaPipe" },
     { name: "Machine learning and optimization", why: "To classify, to recommend, and to search a space too large to try by hand.", tools: "scikit-learn, WEKA, genetic algorithms, fuzzy logic" },
     { name: "AI automation", why: "To take repetitive work off people, while keeping them in charge of the decision.", tools: "Python, OpenAI API, RAG, agents" },
-    { name: "Software, data and cloud", why: "To keep records consistent and put a dependable product in someone’s hands.", tools: "FastAPI, ASP.NET Core, PostgreSQL, React, Flutter, Docker" },
+    { name: "Software, data and cloud", why: "To keep records consistent and put a dependable product in someone’s hands.", tools: "FastAPI, ASP.NET Core, PostgreSQL, Flutter, Docker" },
     { name: "Brand and marketing", why: "To understand who a product is for, and to say it clearly.", tools: "Brand management, social media, graphic design" },
   ],
   experience: [
