@@ -1,0 +1,43 @@
+---
+title: FocusTrack AI
+summary: Bilgisayar kullanımından odaklanmayı tahmin eden bir model ve ilk sonuçlarının fazla iyi olduğunu gösteren inceleme.
+status: Research
+year: "2026"
+role: Geliştirici
+categories: [AI, Research]
+order: 3
+repo: https://github.com/zhrespar/FocusTrack-AI
+system:
+  - { step: Davranış kayıtları, detail: "15 kullanıcıdan 43.200+" }
+  - { step: Özellik mühendisliği, detail: "Yazma, fare, boşta kalma, geçişler" }
+  - { step: Oturuma göre bölme, detail: Hiçbir oturum iki tarafta değil }
+  - { step: Modelleri karşılaştırma, detail: "Klasik ve derin öğrenme" }
+  - { step: Son model, detail: Ayarlanmış lojistik regresyon }
+---
+## Sorun
+
+Yazma, kaydırma, boşta kalma ve uygulamalar arası geçiş gibi sıradan işaretler, birinin verimli çalışıp çalışmadığını gösterebilir mi?
+
+## Bağlam
+
+Proje yolun tamamını kapsıyor: veri setini oluşturmak, hazırlamak, sınıflandırıcı ve regresyon modellerini eğitmek ve bir demo hazırlamak. Davranış verisinin bir kısmı simüle edildi.
+
+## Araştırma
+
+Sıradan bir rastgele bölme çok yüksek sonuçlar verdi. Nedeni, aynı oturumun kayıtlarının hem eğitim hem test verisine düşebilmesiydi. Model kısmen daha önce gördüğü oturumlarda sınanıyordu.
+
+## Strateji
+
+Modeli geliştirmeden önce değerlendirmeyi yeniden kurmak. Her oturum bütün olarak bir tarafa gider ve sınıf dengeleme yalnızca eğitim verisine uygulanır.
+
+## Teknoloji
+
+Veri akışını ve klasik modelleri Pandas ile scikit-learn, sinir ağlarını TensorFlow yürüttü. Sınıflar dengesiz olduğu için son seçimi ağırlıklı F1 yönlendirdi.
+
+## Doğrulanmış sonuçlar
+
+Daha sıkı testte en dengeli performansı, daha ağır modellerin önünde, ayarlanmış lojistik regresyon verdi. Demo için de yeterince hızlıydı.
+
+## Öğrendiklerim
+
+Şaşırtıcı derecede iyi bir sonuç, yeniden bakmak için bir nedendir. Test adil olduğunda doğru cevap basit bir model olabilir.

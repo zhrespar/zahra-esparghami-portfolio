@@ -1,0 +1,59 @@
+---
+title: DermaCare AI
+summary: Tek bir fotoğrafa bakan, bakım rutini oluşturan ve her ürünün neden orada olduğunu açıklayan mobil bir cilt bakımı asistanı.
+status: Prototype
+year: "2026"
+role: Ortak geliştirici ve depo sorumlusu
+team: Mohammadparsa Malek ve Nardin Faridasl ile
+categories: [AI, Software, Research]
+order: 1
+repo: https://github.com/zhrespar/dermacare
+images:
+  - { src: /img/derma-timeline.jpg, alt: "DermaCare sabah rutini; numaralı adımlar ve her ürünün altında nedeni", w: 690, h: 1500 }
+  - { src: /img/derma-regions.jpg, alt: "DermaCare sonuç ekranı; yüzün her bölgesi için puanlar", w: 690, h: 1500 }
+  - { src: /img/derma-routine.jpg, alt: "DermaCare rutin ekranı; en önemli üç ürün", w: 690, h: 1500 }
+system:
+  - { step: Fotoğraf kontrolü, detail: Kullanılamayan görüntüleri reddeder }
+  - { step: Üç görü modeli, detail: "Akne, kırışıklık, göz altı" }
+  - { step: Cilt profili, detail: "Tip, hassasiyet, alerjiler" }
+  - { step: Kural tabanlı eşleştirme, detail: 100 ürünlük katalog }
+  - { step: Açıklanan rutin, detail: "Sabah ve akşam, kaynaklarıyla" }
+---
+## Sorun
+
+Cilt bakımı uygulamaları nedenini söylemeden ürün önerebiliyor. Alerjisi ya da hassas cildi olan birinin nedene, önerinin kendisi kadar ihtiyacı var.
+
+## Bağlam
+
+DermaCare, Biruni Üniversitesi’ndeki bilgisayar mühendisliği bitirme projemiz. TÜBİTAK 2209-B kapsamında, akademik danışmanımız Güray Yılmaz ve sanayi ortağımız ANSE ile geliştirildi. Kozmetik karar desteği sunar. Tıbbi cihaz değildir ve teşhis koymaz.
+
+## Araştırma
+
+Aynı 30 yapay senaryoda rutin önermenin üç yolunu karşılaştırdık: yalnızca profil, yalnızca görüntü ve ikisi birlikte.
+
+## Strateji
+
+Öngörülebilir olması gereken parçaları tahmin eden parçalardan ayırmak. Modeller görüneni tarif eder. Ürünleri sabit ve denetlenebilir kurallar seçer. Dil modeli bir seçimi kaynak göstererek açıklayabilir ama seçimi kendisi yapmaz.
+
+## Teknoloji
+
+Uygulama Flutter ile Android ve iOS’ta çalışıyor. Analizi FastAPI sunuyor, kataloğu ve aranabilir kaynakları pgvector eklentili PostgreSQL tutuyor, görü modellerini PyTorch çalıştırıyor.
+
+## Uygulama
+
+Çalışan prototip Aralık 2026’da tamamlandı ve sunuldu. Üç görü modeli, model kartlarında ekip arkadaşım Parsa’nın çalışması olarak belirtiliyor.
+
+## Doğrulanmış sonuçlar
+
+| Test | Sonuç |
+|---|---|
+| Kullanıcı kısıtını ihlal eden, yalnızca görüntüye dayalı öneriler | %44 |
+| Görüntü ve profil birlikte | %0 |
+| Akne şiddeti, ayrılmış 275 görüntü | %77,1 doğruluk |
+| Göz altı torbası, resmî CelebA test seti | %85,6 doğruluk |
+
+Öneri testinde yapay kullanıcılar kullanıldı. Bu sonuçların hiçbiri klinik doğrulama değildir.
+
+## Öğrendiklerim
+
+Görüntü tek başına daha fazla cilt ihtiyacını yakaladı ama bir alerjiyi göremediği için güvenli değildi. Sistemi güvenilir yapan parça profil oldu.

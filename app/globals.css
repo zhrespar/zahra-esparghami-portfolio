@@ -5,7 +5,7 @@
   --forest: #252b25; --wine: #552d37; --taupe: #b7a99a; --blush: #e8d8d0; --ivory: #f5f0e8;
   --bg: var(--forest); --panel: var(--wine); --ink: var(--ivory); --dim: var(--taupe); --line: rgb(183 169 154 / .34); --fill: var(--ivory); --on-fill: var(--forest);
 }
-[data-theme="burgundy"] { --bg: var(--wine); --panel: var(--forest); --on-fill: var(--wine); --dim: #cbbfb2; }
+[data-theme="burgundy"] { --bg: var(--wine); --panel: var(--forest); --on-fill: var(--wine); --dim: var(--blush); }
 [data-theme="ivory"] { --bg: var(--ivory); --panel: var(--blush); --ink: var(--forest); --dim: var(--wine); --line: rgb(85 45 55 / .3); --fill: var(--wine); --on-fill: var(--ivory); }
 
 @theme inline {
@@ -41,10 +41,32 @@
 .edge-bottom { bottom: 0; height: 9rem; background: linear-gradient(transparent, var(--bg) 58%); }
 
 @layer components {
-.scan { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(circle at 48% 42%, var(--taupe), #6d5a55 78%); }
+.scan { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(circle at 48% 42%, var(--taupe), color-mix(in srgb, var(--taupe) 40%, var(--wine)) 78%); }
 .scan img { filter: grayscale(1) contrast(1.05) brightness(1.3); }
 .scan::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--wine); mix-blend-mode: color; }
 .scan::after { content: ""; position: absolute; inset: 0; z-index: 2; background: repeating-linear-gradient(rgb(37 43 37 / .26) 0 2px, transparent 2px 6px); }
+}
+
+@layer components {
+/* A magnifying glass: handle, collar, metal rim, lens, light. Everything scales with its own width (cqw). */
+.loupe { position: relative; display: block; width: 100%; aspect-ratio: 1; container-type: inline-size; filter: drop-shadow(0 .6rem .7rem rgb(0 0 0 / .3)); }
+.loupe::before, .loupe::after { content: ""; position: absolute; transform-origin: 0 50%; rotate: 45deg; }
+.loupe::before { left: 73cqw; top: 67.5cqw; width: 32cqw; height: 11cqw; border-radius: 2cqw 5.5cqw 5.5cqw 2cqw;
+  background: linear-gradient(rgb(245 240 232 / .55), transparent 32% 55%, rgb(37 43 37 / .55)), var(--taupe); }
+.loupe::after { left: 68cqw; top: 64.5cqw; width: 9cqw; height: 7cqw;
+  background: linear-gradient(rgb(37 43 37 / .25), var(--ivory) 30%, var(--taupe) 60%, rgb(37 43 37 / .7)); }
+.loupe-rim { position: absolute; z-index: 1; inset: 0 18% 18% 0; padding: 4cqw; border-radius: 50%;
+  background: conic-gradient(from -45deg, var(--ivory), var(--taupe) 16%, #7d7266 30%, var(--blush) 46%, #7d7266 58%, var(--taupe) 72%, var(--ivory));
+  box-shadow: inset 0 0 0 1px rgb(37 43 37 / .25), inset 0 0 1.5cqw rgb(37 43 37 / .5); }
+.loupe-lens { position: relative; display: block; height: 100%; overflow: hidden; border-radius: 50%; background: var(--ivory); isolation: isolate; }
+.loupe-lens img { width: 100%; height: 100%; object-fit: cover; scale: 1.04; transition: scale .6s cubic-bezier(.2,.7,.2,1); }
+:is(a:hover, .loupe:hover) .loupe-lens img { scale: 1.32; }
+.loupe-lens::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  box-shadow: inset 0 0 0 .6cqw rgb(37 43 37 / .4), inset 2cqw 2.5cqw 6cqw rgb(37 43 37 / .4), inset -2cqw -2.5cqw 5cqw rgb(255 255 255 / .3);
+  background:
+    radial-gradient(30% 11% at 33% 13%, rgb(255 255 255 / .7), transparent 78%),
+    radial-gradient(24% 6% at 66% 92%, rgb(255 255 255 / .45), transparent 80%),
+    linear-gradient(125deg, rgb(255 255 255 / .22) 0 24%, transparent 24.6% 30%, rgb(255 255 255 / .1) 30.6% 35%, transparent 35.6%); }
 }
 
 .gate { position: fixed; inset: 0; z-index: 50; }

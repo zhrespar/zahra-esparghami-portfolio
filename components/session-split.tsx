@@ -1,5 +1,7 @@
+import type { Site } from "@/content/en/site";
+
 /** FocusTrack's finding as a picture: each row is one session, filled squares are test records. */
-export function SessionSplit() {
+export function SessionSplit({ t }: { t: Site["ui"] }) {
   const rows = 6, cols = 12;
   const random = [[1, 6, 10], [3, 4, 11], [0, 7, 9], [2, 5, 8], [1, 4, 10], [6, 9, 11]];
   const grid = (fair: boolean) => (
@@ -13,9 +15,9 @@ export function SessionSplit() {
   );
   return (
     <div className="grid gap-8 sm:grid-cols-2">
-      <figure>{grid(false)}<figcaption className="mt-3 text-sm">Random split. Every session leaks into the test.</figcaption></figure>
-      <figure>{grid(true)}<figcaption className="mt-3 text-sm">Split by session. The test is truly unseen.</figcaption></figure>
-      <p className="text-sm text-dim sm:col-span-2">Illustration. Each row is a session; filled squares are test records.</p>
+      <figure>{grid(false)}<figcaption className="mt-3 text-sm">{t.splitRandom}</figcaption></figure>
+      <figure>{grid(true)}<figcaption className="mt-3 text-sm">{t.splitFair}</figcaption></figure>
+      <p className="text-sm text-dim sm:col-span-2">{t.splitNote}</p>
     </div>
   );
 }

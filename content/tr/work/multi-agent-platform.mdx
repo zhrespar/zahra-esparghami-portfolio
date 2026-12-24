@@ -1,0 +1,46 @@
+---
+title: Çok ajanlı kurumsal platform
+summary: Yapay zekâ ajanlarının işlem önerebildiği ama riskli olanı asla tek başına yapamadığı bir bulut mimarisi.
+status: Design only
+year: "2026"
+role: Ortak tasarımcı
+team: Mohammadparsa Malek ve Nardin Faridasl ile
+categories: [Systems, AI]
+order: 5
+repo: https://github.com/zhrespar/multi-agent-enterprise-cloud-platform
+images:
+  - { src: /img/agents.jpg, alt: "Yerel çok ajanlı simülasyonun paneli", w: 1600, h: 1000 }
+system:
+  - { step: İş talebi, detail: 20 birimden birinden }
+  - { step: Ajan önerir, detail: 22 mantıksal ajan }
+  - { step: Politika kontrolü, detail: "Roller, sınırlar, risk" }
+  - { step: İnsan onayı, detail: Yüksek riskli işlemler için }
+  - { step: Servis uygular, detail: Kuralları belli ve kayıtlı }
+---
+## Sorun
+
+Birçok iş birimi olan bir şirket, kontrolü yanılabilen ya da kandırılabilen bir modele bırakmadan işlerini yapay zekâ ile otomatikleştirmek istiyor.
+
+## Bağlam
+
+Biruni Üniversitesi’nde 2026 güz dönemi bulut bilişim projesi. Asıl çıktı, 14 diyagram ve bir maliyet modeli içeren mimari rapor. Gerçek bir bulut hesabına hiçbir şey kurulmadı.
+
+## Strateji
+
+Yapay zekâ önerir, kuralları belli servisler uygular. Yüksek riskli işlemler durur ve bir insanı bekler.
+
+## Teknoloji
+
+Tasarım, iki erişilebilirlik bölgesinde AWS konteyner servislerini kullanıyor. İş mantığı buluta özgü koddan arındırıldı, böylece başka bir yere taşınabilir.
+
+## Uygulama
+
+Sahte ajanlar ve yapay verilerle çalışan yerel bir FastAPI simülasyonu beş senaryoyu kapsıyor. Bunların arasında onay, yeniden deneme, engellenen komut enjeksiyonu ve değişikliği belli eden denetim kaydı var.
+
+## Doğrulanmış sonuçlar
+
+Proje belgelerine göre yerel simülasyonda 15 otomatik test geçiyor. Rapordaki maliyet ve erişilebilirlik değerleri tahmindir.
+
+## Öğrendiklerim
+
+Önemli tasarım kararı, bir ajanın yetkisinin nerede bittiği. Bu sabitlenince mimarinin geri kalanının koruyacağı bir şey oluyor.

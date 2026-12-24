@@ -11,14 +11,17 @@ This document explains why my portfolio looks, moves and sounds the way it does.
 7. [Layout and navigation](#layout-and-navigation)
 8. [Motion](#motion)
 9. [Sound](#sound)
-10. [How projects are shown](#how-projects-are-shown)
-11. [Accessibility](#accessibility)
-12. [Technical choices](#technical-choices)
-13. [What I left out](#what-i-left-out)
+10. [The magnifying glasses](#the-magnifying-glasses)
+11. [How projects are shown](#how-projects-are-shown)
+12. [The journey in chapters](#the-journey-in-chapters)
+13. [Two languages](#two-languages)
+14. [Accessibility](#accessibility)
+15. [Technical choices](#technical-choices)
+16. [What I left out](#what-i-left-out)
 
 ## What the site has to do
 
-The site introduces me as a computer engineer. Someone who opens it should quickly learn who I am, which fields I work in and what I have built, and then be able to check it in the code.
+The site introduces an engineer who also thinks about strategy and ventures. Neither half is enough on its own, so the pages show the combination: the About page pairs Creativity with Logic and Strategy with Execution, and gives a real example for each pair. Someone who opens the site should quickly learn who I am and what I have built, and then be able to check it in the code.
 
 It is also my personal brand, so it should not feel like a CV pasted into a template. That gave me two rules:
 
@@ -35,7 +38,7 @@ The starting point was [saifullah.dev](https://www.saifullah.dev/about). I chose
 | A figure in the center with text around it | The point portrait and the way it moves |
 | Fixed controls in the corners | The palette and the three themes |
 | Condensed capitals with a monospaced text face | The music and interface sounds |
-| A settings panel | The project pages, the timeline and all texts |
+| A settings panel | The project pages, the magnifying glasses, the chapters and all texts |
 
 No code, 3D model or audio was copied. I name the reference openly because the resemblance is intended.
 
@@ -66,10 +69,10 @@ Text contrast, measured with the WCAG formula. AA requires 4.5 for normal text:
 | Theme | Main text | Secondary text |
 | --- | --- | --- |
 | Forest | 12.8 | 6.3 |
-| Burgundy | 10.2 | 6.4 |
+| Burgundy | 10.2 | 8.3 |
 | Ivory | 12.8 | 10.2 |
 
-The burgundy theme uses a slightly lighter taupe, `#CBBFB2`, to keep small text comfortable to read.
+The burgundy theme uses blush instead of taupe for secondary text, to keep small text comfortable to read.
 
 ## The split ground
 
@@ -89,9 +92,11 @@ The portrait is drawn with about 52,000 points.
 
 **Why the light theme has its own drawing.** On a dark ground the points are light, so they draw what is bright. On ivory they are ink, so they have to draw the shadows. Reusing the same points would have produced a negative.
 
-**Why it does not turn.** An earlier version rotated in 3D with the pointer. It was impressive for a moment, but the depth effect made my face wider and crooked. I decided that a portrait must not distort the person in it. The picture is now flat and its proportions never change. Around the pointer some points fly off and come back, and the face is protected, so it stays recognizable.
+**How it turns without changing my face.** This took three versions. The first rotated in 3D with strong depth, which made my face wider and crooked. The second was completely flat: correct, but lifeless. In the current one the figure turns with the pointer around the middle of the face, and the face itself is only a shallow, smooth relief, so its proportions hold. The feeling of space comes mostly from layers: the laptop and microphone stand in front, the shoulders behind, and a few loose points float around them.
 
-The About page uses a different photo, seated and calmer, tinted in the same palette. The Journey page shows the conference photo in its original colors, because there the place matters.
+**Why the points are not all one color.** Shadows are taupe, middle tones blush, and light is ivory. In the light theme every point is burgundy. The portrait belongs to the palette instead of lying on top of it.
+
+The About page uses a different photo, seated and calmer, tinted in the same palette. The Journey and Research pages show the conference photo in its original colors, because there the place matters.
 
 ![About page with the seated photo](docs/images/about.webp)
 
@@ -121,9 +126,9 @@ Two families are enough. The contrast between them does the work that extra colo
 
 Motion has three jobs here: to welcome, to respond, and to give the page some life while nothing happens.
 
-- **Welcome.** When the home page opens, the points come together and form the portrait.
-- **Respond.** Points loosen around the pointer and the background grid bends away from it.
-- **Life.** The grid moves slowly, like fabric, and the portrait grows and shrinks by about one percent.
+- **Welcome.** When the home page opens, the points start as a cloud across the whole screen, spiral inwards and form the portrait.
+- **Respond.** The portrait turns towards the pointer, some points around it loosen and return, and the background grid bends away.
+- **Life.** The grid moves slowly, like fabric, and the portrait sways by a few degrees. That is also how it shows its depth on a phone, where there is no pointer.
 
 The entrance counter is not a fake loading bar. It follows the real download of the portrait and the fonts.
 
@@ -141,6 +146,16 @@ Every visitor can choose **Calm** instead of **Full**, on the entrance screen or
 
 **Why it is synthesized.** The music and the interface sounds are generated in the browser. There are no audio files to download or license, and the small random notes mean that it never plays exactly the same way twice.
 
+## The magnifying glasses
+
+Every project, job and event has a small picture seen through a magnifying glass.
+
+**Why a magnifying glass.** A list of eighteen projects needs pictures, but eighteen screenshots in different colors would break the palette. One lens and one metal rim turn them into a set. It also fits the work: most of my projects are about looking closely, at skin, a retina, a movement or a texture.
+
+**What it does.** Pointing at a lens brings the picture closer. The glass itself is drawn with CSS in the colors of the palette.
+
+**What is inside.** Real screenshots and photos where they exist, mostly from my repositories and my LinkedIn. Projects without a picture have a simple drawing in the palette, and the Projects page says so.
+
 ## How projects are shown
 
 ![Projects page](docs/images/projects.webp)
@@ -151,9 +166,28 @@ Every visitor can choose **Calm** instead of **Full**, on the entrance screen or
 
 **Every case ends with what I learned,** and results are marked as verified or reported. FocusTrack, for example, is mainly a story about a score that looked too good.
 
-**Past and future look different.** In the Journey, a solid line is what happened and a dashed line is what I plan. ZED and Espergas appear there briefly, as goals, because this site is about my engineering.
+**Two depths.** Five projects have a full case study. The others open in place, with how they work, the tools and the code.
 
-![Journey page with the conference photo](docs/images/journey.webp)
+## The journey in chapters
+
+A timeline makes every year equally important. Chapters don't, so the story has five: Origins, A New Chapter in Türkiye, The Engineering Mind, Beyond Engineering and Building the Future.
+
+The second color of the page grows with them. It begins as a narrow strip and fills the whole page in the last chapter. It is the split ground of the home page, turned into progress.
+
+**Past and future look different.** A solid line is what happened and a dashed line is what I plan. The same rule holds on the Ventures page, where each label says whether something is live, in development or planned.
+
+![Fourth chapter of the Journey, with a magnifying glass beside each moment](docs/images/journey.webp)
+
+## Two languages
+
+The whole site exists in English and Turkish, including buttons, forms of address, page titles and image descriptions. English is the default.
+
+- **The switch is next to the menu** and keeps you on the same page. Your choice is remembered for the next visit.
+- **The Turkish is written, not converted.** Slogans were rephrased so that they sound natural.
+- **Names stay as they are.** They are marked as English, because Turkish capitals would otherwise turn "AI" into "Aİ" and change my surname.
+- **A missing translation stops the build,** so the two versions cannot drift apart unnoticed.
+
+![Ventures page in Turkish](docs/images/turkish.webp)
 
 ## Accessibility
 
@@ -186,4 +220,5 @@ The price of the portrait is a file of about 415 KB and continuous drawing while
 - **Skill bars with percentages.** "Python 85%" means nothing. Each field lists its tools and the reason I use them.
 - **Invented numbers, clients or testimonials.** If I can't show it, it is not here.
 - **A wall of logos.** Tools appear next to the work they were used for.
+- **An empty blog.** The Business Algorithm is listed as planned until there is something to read.
 - **My phone number.** Email is enough for a first contact.

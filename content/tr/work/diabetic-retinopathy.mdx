@@ -1,0 +1,51 @@
+---
+title: Diyabetik retinopatiyi derecelendirmek
+summary: Dört derin öğrenme modeli, tek bir retina görüntüsünden bir göz hastalığının ne kadar ilerlediğini oyluyor.
+status: Research
+year: "2026"
+role: Araştırmacı ve ortak yazar
+team: Mohammadparsa Malek ve Ozan Duru ile, Özgür Koray Şahingöz danışmanlığında
+categories: [AI, Research]
+order: 2
+repo: https://github.com/zhrespar/diabetic-retinopathy-ensemble-deep-learning
+system:
+  - { step: Retina görüntüsü, detail: "35.126 EyePACS görüntüsü" }
+  - { step: Dört ağ, detail: "ConvNeXt, iki EfficientNet, Swin" }
+  - { step: Ağırlıklı oy, detail: "0,50 / 0,30 / 0,15 / 0,05" }
+  - { step: Şiddet puanı, detail: 0 ile 4 arasında sürekli }
+  - { step: Son derece, detail: Ayarlanmış eşikler }
+---
+## Sorun
+
+Diyabetik retinopati, önlenebilir görme kaybının başlıca nedenlerinden biri. Gözle derecelendirmek uzman ister ve iki uzman aynı fikirde olmayabilir.
+
+## Bağlam
+
+Çalışma, TÜBİTAK 2209-A üniversite öğrencileri araştırma programı kapsamında Biruni Üniversitesi’nde yürütüldü. “An Ensemble-Based Deep Learning Framework for Automated Diabetic Retinopathy Grading from Retinal Fundus Images” başlıklı bildiriyi İstanbul’daki ICCSDFAI 2026’da sundum.
+
+## Araştırma
+
+Beş derecenin bir sırası var. Ağır bir vakaya sağlıklı demek, bir derece yanılmaktan çok daha kötü bir hata. Bu yüzden uzak hataları daha çok cezalandıran karesel ağırlıklı kappa temel ölçütlerden biri olarak seçildi.
+
+## Strateji
+
+Tek bir kusursuz model aramak yerine farklı gören modelleri birleştirmek. Ardından oylarını sürekli bir şiddet puanına çevirmek ve her derecenin nerede başladığını ayarlamak.
+
+## Teknoloji
+
+Ağlar PyTorch ile eğitildi, görüntüler OpenCV ile hazırlandı. Sınıf dengeleme ve mixup, nadir görülen ağır dereceler için yardımcı oldu.
+
+## Bildirilen sonuçlar
+
+| Ölçüt | Sonuç |
+|---|---|
+| Karesel ağırlıklı kappa | 0,93 |
+| Doğruluk | %90 |
+| Dengeli doğruluk | %78 |
+| Makro F1 | %76 |
+
+Bunlar proje deposunda bildirilen değerler. Depo, eğitim ve doğrulama ayrımını anlatıyor; ayrı bir dış test yok. Bağımsız doğrulama hâlâ gerekli.
+
+## Öğrendiklerim
+
+Asıl önemli olan, %90 doğruluk ile %78 dengeli doğruluk arasındaki fark. Nadir dereceler hâlâ daha zor ve tek bir parlak sayı bunu gizlerdi.
