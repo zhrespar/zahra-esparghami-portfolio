@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Picture } from "@/components/picture";
 import Link from "next/link";
+import { Film } from "@/components/film";
 import { Loupe } from "@/components/loupe";
 import { PageTitle } from "@/components/page-title";
 import { getSite, pageMeta } from "@/lib/i18n";
@@ -19,8 +19,8 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <PageTitle lang={lang} title={s.ui.meet} trail={[{ label: s.nav[0].label }]} />
-      <div className="focus-in scan ms-auto me-14 mt-5 aspect-[3/4] w-[44vw] max-w-64 rounded-md border border-line lg:fixed lg:start-10 lg:top-[17svh] lg:m-0 lg:h-[62svh] lg:w-auto lg:max-w-[28vw]">
-        <Picture src="/img/zahra-seated.webp" alt={a.photoAlt} width={795} height={1060} priority sizes="(min-width:960px) 28vw, 44vw" className="h-full w-full object-cover" />
+      <div className="focus-in mx-5 mt-5 h-[23rem] lg:fixed lg:start-10 lg:top-[17svh] lg:m-0 lg:h-[62svh] lg:w-[min(28vw,46svh)] *:h-full">
+        <Film frames={a.film} label={a.filmLabel} pause={s.ui.pausePhotos} play={s.ui.playPhotos} />
       </div>
       <div className="px-5 pt-8 pb-40 lg:ms-[37.5vw] lg:w-[40vw] lg:px-0 lg:pt-[17svh]">
         <section className="focus-in" style={{ "--d": 1 } as React.CSSProperties}>

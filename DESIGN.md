@@ -96,7 +96,7 @@ The portrait is drawn with about 52,000 points.
 
 **Why the points are not all one color.** Shadows are taupe, middle tones blush, and light is ivory. In the light theme every point is burgundy. The portrait belongs to the palette instead of lying on top of it.
 
-The About page uses a different photo, seated and calmer, tinted in the same palette. The Journey and Research pages show the conference photo in its original colors, because there the place matters.
+The About page uses real photos. It starts with a calm, seated one. Then photos from the events I took part in pass through the same frame, entering on the left and leaving on the right, all tinted in the palette so that very different places look like one series. The strip stops under the pointer or with its button, and in Calm mode it can be scrolled by hand. The Journey and Research pages show the conference photo in its original colors, because there the place matters.
 
 ![About page with the seated photo](docs/images/about.webp)
 
