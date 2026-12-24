@@ -1,5 +1,3 @@
-"use client";
-import { useState } from "react";
 import { Picture } from "@/components/picture";
 import { nameLang } from "@/lib/names";
 
@@ -7,10 +5,9 @@ type Frame = { src: string; name: string; alt: string };
 
 /**
  * Photos that enter on the left and leave on the right, in an endless loop.
- * The strip is drawn twice, so the second copy covers the seam. Without motion it is a strip to scroll by hand (see .film in globals.css).
+ * The strip is drawn twice, so the second copy covers the seam. It never stops by itself; the Calm setting stops it. Without motion it is a strip to scroll by hand (see .film in globals.css).
  */
-export function Film({ frames, label, pause, play }: { frames: readonly Frame[]; label: string; pause: string; play: string }) {
-  const [still, setStill] = useState(false);
+export function Film({ frames, label }: { frames: readonly Frame[]; label: string }) {
   // The strip travels to the right, so the next photo has to stand to the left of the current one.
   const order = [frames[0], ...frames.slice(1).reverse()];
   const strip = (copy: boolean) => (
@@ -24,13 +21,10 @@ export function Film({ frames, label, pause, play }: { frames: readonly Frame[];
     </ul>
   );
   return (
-    <div className="film" data-still={still || undefined}>
+    <div className="film">
       <div className="film-window no-bar" role="group" aria-label={label} tabIndex={0}>
         <div className="film-track">{strip(false)}{strip(true)}</div>
       </div>
-      <button type="button" className="film-button" aria-label={still ? play : pause} onClick={() => setStill(!still)}>
-        <svg aria-hidden viewBox="0 0 16 16" className="size-4 fill-current">{still ? <path d="M4 2l10 6-10 6z" /> : <path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" />}</svg>
-      </button>
     </div>
   );
 }

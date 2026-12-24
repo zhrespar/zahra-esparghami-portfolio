@@ -57,13 +57,13 @@
 .film-frame { display: flex; flex-direction: column; width: min(100cqw, 74cqh); height: 100%; border-inline-end: 1px solid var(--line); scroll-snap-align: start; }
 .film-frame .scan img { filter: grayscale(1) contrast(1.05) brightness(1.12); }
 .film-frame .scan img[src$="seated.webp"] { filter: grayscale(1) contrast(1.05) brightness(1.3); }
-.film-button { display: none; position: absolute; top: .5rem; inset-inline-end: .5rem; width: 2.5rem; height: 2.5rem; place-items: center; border: 1px solid var(--line); border-radius: .375rem; background: var(--bg); }
-.film-button:hover { background: var(--fill); color: var(--on-fill); }
 @media (min-width: 60rem) { .film-frame { width: 100cqw; } }
 }
 
 @layer components {
 /* A magnifying glass: handle, collar, metal rim, lens, light. Everything scales with its own width (cqw). */
+.round-photo { width: 11rem; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; padding: .4rem; }
+.round-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 .loupe { position: relative; display: block; width: 100%; aspect-ratio: 1; container-type: inline-size; filter: drop-shadow(0 .6rem .7rem rgb(0 0 0 / .3)); }
 .loupe::before, .loupe::after { content: ""; position: absolute; transform-origin: 0 50%; rotate: 45deg; }
 .loupe::before { left: 73cqw; top: 67.5cqw; width: 32cqw; height: 11cqw; border-radius: 2cqw 5.5cqw 5.5cqw 2cqw;
@@ -107,9 +107,7 @@ html[data-entered] .gate:not(.leaving) { display: none; }
     .ticker:hover { animation-play-state: paused; }
     .film-window { overflow: hidden; }
     .film-strip[aria-hidden] { display: flex; }
-    .film-button { display: grid; }
     .film-track { animation: film 84s linear 2.5s infinite both; }
-    .film[data-still] .film-track, .film-window:is(:hover, :focus-visible) .film-track { animation-play-state: paused; }
     .rise { animation: rise .32s cubic-bezier(.2,.8,.2,1) both; }
   }
   @keyframes focus-in { from { opacity: 0; filter: blur(14px); } }

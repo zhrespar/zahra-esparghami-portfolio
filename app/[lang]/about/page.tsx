@@ -20,7 +20,7 @@ export default async function Page({ params }: Props) {
     <>
       <PageTitle lang={lang} title={s.ui.meet} trail={[{ label: s.nav[0].label }]} />
       <div className="focus-in mx-5 mt-5 h-[23rem] lg:fixed lg:start-10 lg:top-[17svh] lg:m-0 lg:h-[62svh] lg:w-[min(28vw,46svh)] *:h-full">
-        <Film frames={a.film} label={a.filmLabel} pause={s.ui.pausePhotos} play={s.ui.playPhotos} />
+        <Film frames={a.film} label={a.filmLabel} />
       </div>
       <div className="px-5 pt-8 pb-40 lg:ms-[37.5vw] lg:w-[40vw] lg:px-0 lg:pt-[17svh]">
         <section className="focus-in" style={{ "--d": 1 } as React.CSSProperties}>
@@ -28,6 +28,12 @@ export default async function Page({ params }: Props) {
           <h2 className={big}>{a.title}</h2>
           <p lang="en" className="mt-3 font-medium">{s.role}</p>
           <div className="mt-4 grid gap-4">{a.text.map((p) => <p key={p}>{p}</p>)}</div>
+        </section>
+
+        <section className="mt-20">
+          <p>{a.rolesLead}</p>
+          <h2 className={big}>{a.rolesTitle}</h2>
+          <ul className="mt-6">{a.roles.map(([what, proof]) => <li key={what} className="grid gap-x-6 gap-y-1 border-t border-line py-5 sm:grid-cols-[2fr_3fr]"><h3 className="text-[clamp(1.4rem,1.7vw,1.7rem)] leading-tight">{what}</h3><p className="text-sm">{proof}</p></li>)}</ul>
         </section>
 
         <section className="mt-20">

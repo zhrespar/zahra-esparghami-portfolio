@@ -27,9 +27,9 @@ export default async function Page({ params }: Props) {
 
         <section className="mt-16">
           <h2 className={big}>{r.paperTitle}</h2>
-          <div className="mt-6 grid overflow-hidden rounded-md border border-line md:grid-cols-2">
-            <Picture src="/img/iccsdfai-2026.webp" alt={r.paperAlt} width={1600} height={1288} sizes="(min-width:768px) 28vw, 90vw" className="h-full w-full object-cover" />
-            <div className="bg-panel p-6 lg:p-8">
+          <div className="mt-8 grid items-center gap-x-10 gap-y-6 sm:grid-cols-[11rem_minmax(0,1fr)]">
+            <div className="round-photo"><Picture src="/img/iccsdfai-round.webp" alt={r.paperAlt} width={440} height={440} unoptimized /></div>
+            <div>
               <h3 lang="en" className="font-mono text-lg leading-snug font-medium normal-case">{r.paper}</h3>
               <p className="mt-4 text-sm">{r.paperText}</p>
               <Link href={`/${lang}/work/diabetic-retinopathy`} className="btn mt-6">{r.paperLink}</Link>

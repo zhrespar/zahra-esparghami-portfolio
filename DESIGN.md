@@ -21,7 +21,7 @@ This document explains why my portfolio looks, moves and sounds the way it does.
 
 ## What the site has to do
 
-The site introduces an engineer who also thinks about strategy and ventures. Neither half is enough on its own, so the pages show the combination: the About page pairs Creativity with Logic and Strategy with Execution, and gives a real example for each pair. Someone who opens the site should quickly learn who I am and what I have built, and then be able to check it in the code.
+The site introduces an engineer who also thinks about strategy and ventures. Neither half is enough on its own, so the pages show the combination: the About page pairs Creativity with Logic and Strategy with Execution, and gives a real example for each pair. Above it, seven short lines say what I do as an engineer, from system architecture and software for hardware to brands and strategy, each with its own evidence. Someone who opens the site should quickly learn who I am and what I have built, and then be able to check it in the code.
 
 It is also my personal brand, so it should not feel like a CV pasted into a template. That gave me two rules:
 
@@ -96,7 +96,7 @@ The portrait is drawn with about 52,000 points.
 
 **Why the points are not all one color.** Shadows are taupe, middle tones blush, and light is ivory. In the light theme every point is burgundy. The portrait belongs to the palette instead of lying on top of it.
 
-The About page uses real photos. It starts with a calm, seated one. Then photos from the events I took part in pass through the same frame, entering on the left and leaving on the right, all tinted in the palette so that very different places look like one series. The strip stops under the pointer or with its button, and in Calm mode it can be scrolled by hand. The Research page shows the conference photo in its original colors, because there the place matters.
+The About page uses real photos. It starts with a calm, seated one. Then photos from the events I took part in pass through the same frame, entering on the left and leaving on the right, all tinted in the palette so that very different places look like one series. The strip never stops while motion is on. Choosing Calm in the settings stops it, and then it can be scrolled by hand. The Research page shows the conference photo in its original colors, small and round, so the paper stays the main thing.
 
 ![About page with the seated photo](docs/images/about.webp)
 
@@ -150,7 +150,7 @@ Every visitor can choose **Calm** instead of **Full**, on the entrance screen or
 
 Every project, job and event has a small picture seen through a magnifying glass.
 
-**Why a magnifying glass.** A list of eighteen projects needs pictures, but eighteen screenshots in different colors would break the palette. One lens and one metal rim turn them into a set. It also fits the work: most of my projects are about looking closely, at skin, a retina, a movement or a texture.
+**Why a magnifying glass.** A list of twenty-one projects needs pictures, but twenty-one screenshots in different colors would break the palette. One lens and one metal rim turn them into a set. It also fits the work: most of my projects are about looking closely, at skin, a retina, a movement or a texture.
 
 **What it does.** Pointing at a lens brings the picture closer. The glass itself is drawn with CSS in the colors of the palette.
 

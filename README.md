@@ -12,7 +12,7 @@ My personal site: what I study, what I have built, and where I want to take it.
 | --- | --- |
 | Home | Who I am, in one screen |
 | About | The person, fields, experience, education, how I work |
-| Projects | Five case studies and thirteen more projects, each labelled with its real status |
+| Projects | Five case studies and sixteen more projects, each labelled with its real status |
 | Journey | Five chapters: four that happened and one that is a plan |
 | Research | The conference paper, studies, talks and events |
 | Ventures | ZED, Espergas, The Business Algorithm, and how I read a business |
